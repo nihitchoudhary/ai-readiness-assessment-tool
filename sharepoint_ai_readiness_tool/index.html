@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAM-AIR | R&amp;D AI Readiness Validator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Strategic Assessment Methodology for AI Readiness</p>
+          <h1>SAM-AIR Validator for Research &amp; Development</h1>
+          <p class="hero-text">
+            Capture evidence-backed AI readiness scores, expose weak controls, and
+            produce an executive summary that can be published on a SharePoint site.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="mini-label">Method</p>
+          <p class="hero-metric" id="maturity-band">Awaiting assessment</p>
+          <p class="hero-support" id="overall-score">Overall score: 0%</p>
+          <button class="secondary-button" id="print-report-button" type="button">
+            Print / Save PDF
+          </button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Assessment profile</p>
+              <h2>Department context</h2>
+            </div>
+            <div class="header-actions">
+              <button class="secondary-button" id="load-sample-button" type="button">
+                Load sample
+              </button>
+              <button class="secondary-button" id="reset-button" type="button">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <form id="profile-form" class="profile-grid">
+            <label>
+              Company
+              <input id="company" name="company" type="text" placeholder="Example: Northwind Labs" />
+            </label>
+            <label>
+              Department
+              <input
+                id="department"
+                name="department"
+                type="text"
+                value="Research and Development"
+              />
+            </label>
+            <label>
+              Assessment lead
+              <input id="assessmentLead" name="assessmentLead" type="text" placeholder="Name" />
+            </label>
+            <label>
+              Review date
+              <input id="reviewDate" name="reviewDate" type="date" />
+            </label>
+            <label>
+              Review cadence
+              <select id="reviewCadence" name="reviewCadence">
+                <option value="Baseline">Baseline</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Gate Review">Gate Review</option>
+                <option value="Post-Pilot">Post-Pilot</option>
+              </select>
+            </label>
+            <label>
+              Primary AI ambition
+              <select id="aiAmbition" name="aiAmbition">
+                <option value="Operational efficiency">Operational efficiency</option>
+                <option value="Knowledge acceleration">Knowledge acceleration</option>
+                <option value="Product innovation">Product innovation</option>
+                <option value="Multi-agent automation">Multi-agent automation</option>
+              </select>
+            </label>
+            <label class="span-2">
+              Regulated or high-risk domains
+              <input
+                id="regulatedDomains"
+                name="regulatedDomains"
+                type="text"
+                placeholder="Example: medical devices, export controls, client IP"
+              />
+            </label>
+            <label class="span-2">
+              Current R&amp;D priorities
+              <textarea
+                id="priorities"
+                name="priorities"
+                rows="3"
+                placeholder="Example: speed up literature reviews, improve experiment design, reuse engineering knowledge"
+              ></textarea>
+            </label>
+          </form>
+
+          <div class="actions-row">
+            <button class="primary-button" id="save-button" type="button">Save locally</button>
+            <button class="secondary-button" id="export-button" type="button">
+              Export assessment JSON
+            </button>
+            <button class="secondary-button" id="import-trigger-button" type="button">
+              Import assessment JSON
+            </button>
+            <input id="import-file-input" type="file" accept="application/json" hidden />
+          </div>
+        </section>
+
+        <section class="panel panel-sticky">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Executive readout</p>
+              <h2>Readiness dashboard</h2>
+            </div>
+          </div>
+
+          <div class="score-card">
+            <div>
+              <p class="mini-label">Weighted readiness</p>
+              <p class="big-score" id="dashboard-score">0%</p>
+            </div>
+            <div class="score-meta">
+              <span id="dashboard-band" class="status-pill">Ad hoc</span>
+              <span id="dashboard-confidence" class="muted-pill">Evidence confidence 0%</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-box">
+              <p class="stat-label">Critical gaps</p>
+              <p class="stat-value" id="critical-gaps-count">0</p>
+            </article>
+            <article class="stat-box">
+              <p class="stat-label">Validated controls</p>
+              <p class="stat-value" id="validated-controls-count">0</p>
+            </article>
+            <article class="stat-box">
+              <p class="stat-label">Priority actions</p>
+              <p class="stat-value" id="priority-actions-count">0</p>
+            </article>
+          </div>
+
+          <div id="dimension-summary" class="dimension-summary"></div>
+
+          <div class="summary-columns">
+            <div>
+              <h3>Strengths</h3>
+              <ul id="strengths-list" class="insight-list"></ul>
+            </div>
+            <div>
+              <h3>Gaps</h3>
+              <ul id="gaps-list" class="insight-list"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Scoring guide</p>
+            <h2>How validation works</h2>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <h3>Maturity score</h3>
+            <p>
+              Rate each control from 0 to 5. A higher score means the practice is
+              defined, operational, measured, and repeatable.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Evidence factor</h3>
+            <p>
+              Self-reported maturity is discounted unless there is partial or
+              validated evidence attached to the claim.
+            </p>
+          </article>
+          <article class="guide-card">
+            <h3>Risk emphasis</h3>
+            <p>
+              Governance, data, and delivery controls are weighted more heavily
+              because weak foundations distort apparent readiness.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Assessment workbook</p>
+            <h2>Dimension scoring</h2>
+          </div>
+        </div>
+        <div id="assessment-root" class="assessment-root"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Roadmap</p>
+            <h2>Recommended next steps</h2>
+          </div>
+        </div>
+        <div id="roadmap-root" class="roadmap-root"></div>
+      </section>
+    </div>
+
+    <template id="item-template">
+      <article class="assessment-item">
+        <div class="item-header">
+          <div>
+            <p class="item-title"></p>
+            <p class="item-guidance"></p>
+          </div>
+          <span class="item-badge"></span>
+        </div>
+        <div class="item-grid">
+          <label>
+            Maturity
+            <select class="maturity-select"></select>
+          </label>
+          <label>
+            Evidence
+            <select class="evidence-select"></select>
+          </label>
+          <label>
+            Priority
+            <select class="priority-select"></select>
+          </label>
+          <label>
+            Control owner
+            <input class="owner-input" type="text" placeholder="Team or role" />
+          </label>
+          <label class="span-2">
+            Notes / evidence reference
+            <textarea class="notes-input" rows="2" placeholder="Link to SOP, architecture, KPI, pilot review, security control, or project artifact"></textarea>
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
